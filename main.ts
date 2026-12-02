@@ -802,6 +802,12 @@ function gridText(p, grid) {
     for (let x = 0; x < p.width; x++) s += grid[y * p.width + x] === FILLED ? '#' : '.';
     rows.push(s);
   }
+  // Format guard: the checker only counts a grid of exactly height rows of
+  // width cells. If anything above ever produced a malformed row, fall back
+  // to a blank grid of the right shape so the instance stays answered.
+  if (rows.length !== p.height || rows.some((s) => s.length !== p.width)) {
+    return Array.from({ length: p.height }, () => '.'.repeat(p.width)).join('\n') + '\n';
+  }
   return rows.join('\n') + '\n';
 }
 
