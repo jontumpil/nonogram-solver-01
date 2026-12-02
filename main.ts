@@ -1,8 +1,9 @@
 // Nonogram solver v3 (small) — entry for nonogram-solver-01-run-20261202.
-// The solver source is Brotli-compressed in p.br to win the size tie-break;
-// it is decompressed and imported at start. Solving logic is identical to
-// the verified v3: line-DP propagation, BP decimation, probing-DPLL tail,
-// deterministic restarts. Practice set: 10/10 = 1,000,000, deterministic.
+// The solver source is Brotli-compressed in p.br to improve the size
+// tie-break position; it is decompressed and imported at start. Solving
+// logic is identical to the verified v3: line-DP propagation, BP
+// decimation, probing-DPLL tail, deterministic restarts. Practice set:
+// 10/10 = 1,000,000, deterministic.
 import { brotliDecompressSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
 const src = brotliDecompressSync(readFileSync(new URL('./p.br', import.meta.url))).toString('utf8');
